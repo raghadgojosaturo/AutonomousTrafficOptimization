@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environments
+.venv/
+ENV/
+venv/
+
+# Logs and outputs
+logs/
+results/
+output/
+
+# Models and checkpoints
+models/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# SUMO generated files
+sumo_configs/*.net.xml
+sumo_configs/*.rou.xml
+sumo_configs/*.sumocfg

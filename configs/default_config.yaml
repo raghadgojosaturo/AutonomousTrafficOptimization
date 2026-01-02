@@ -1,0 +1,49 @@
+# Traffic Optimization Configuration
+
+# Training Parameters
+training:
+  num_episodes: 100
+  max_steps_per_episode: 3600
+  batch_size: 32
+  learning_rate: 0.0003
+  gamma: 0.99
+
+# Agent Configuration
+agents:
+  state_size: 10
+  action_size: 4
+  hidden_size: 128
+  num_agents: auto  # auto-detect from SUMO config
+
+# Coordinator Network
+coordinator:
+  input_dim: 10
+  hidden_dim: 64
+  output_dim: 32
+  num_layers: 2
+  message_dim: 32
+
+# Reward Configuration
+reward:
+  global_weight: 0.7
+  local_weight: 0.3
+  congestion_penalty: -1.0
+  throughput_bonus: 0.5
+
+# Environment
+environment:
+  sumo_config: "./sumo_configs/default.sumocfg"
+  gui: false
+  seed: 42
+
+# Directories
+paths:
+  models_dir: "./models"
+  logs_dir: "./logs"
+  results_dir: "./results"
+
+# Evaluation
+evaluation:
+  num_episodes: 10
+  use_trained_models: true
+  render: false
