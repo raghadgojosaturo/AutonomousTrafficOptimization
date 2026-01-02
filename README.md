@@ -186,56 +186,48 @@ The system handles large networks through:
 
 ### Action Space
 - Traffic light phases (typically 4-8 actions per agent)
-- Phase duration optimization
-- Coordinated phase synchronization
+# Autonomous Traffic Optimization
 
-### State Representation
-- Vehicle counts on incoming lanes
-- Queue lengths and waiting vehicles
-- Current traffic light state
-- Aggregate network state (via graph network)
+This repository hosts code for simulating traffic environments and experimenting with optimization strategies.
 
-### Reward Engineering
-- Immediate rewards: Local queue reduction
-- Delayed rewards: Global network efficiency
-- Entropy regularization: Exploration
-- Discounted future returns: Temporal credit assignment
+## Overview
+- Environment simulation components live under `src/` (e.g., `src/environment.py`).
+- Modular structure intended for algorithms, experiments, and future extensions.
 
-## 📈 Monitoring Training
+## Setup
+### Prerequisites
+- Python 3.10+
+- Windows PowerShell (or any terminal)
 
-Training metrics are logged to `logs/training_log.txt`:
-
-```
-Episode 0: Avg Reward: -15.2341, Vehicles Departed: 120, Vehicles Arrived: 95
-Episode 1: Avg Reward: -12.8923, Vehicles Departed: 135, Vehicles Arrived: 112
-...
+### Create a virtual environment
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 ```
 
-Generated visualizations:
-- `training_history.png`: Reward curves and throughput
-- `network_topology.png`: Traffic network structure
-- `adjacency.png`: Intersection connectivity
-- `agent_performance.png`: Individual agent learning curves
-
-## 🧪 Testing & Validation
-
-Run evaluation on trained models:
-
-```bash
-# Evaluate with visualization
-python scripts/evaluate.py --episodes 20 --visualize
-
-# Compare policies
-# See src/metrics.py for policy comparison utilities
+### Install dependencies
+If a `requirements.txt` exists:
+```powershell
+pip install -r requirements.txt
 ```
 
-## ⚙️ Hyperparameter Tuning
+## Run
+Adjust to your actual entry point:
+```powershell
+# Example: run a module or script
+python -m src.environment
+# or
+python src/environment.py
+```
 
-Key parameters to optimize:
+## Project Structure
+- `src/` – source code
+- `data/` – optional datasets or scenarios
+- `notebooks/` – optional analysis notebooks
+- `tests/` – optional tests
 
-- `learning_rate`: 1e-4 to 1e-3 (default: 3e-4)
-- `gamma` (discount factor): 0.95-0.99 (default: 0.99)
-- `message_dim`: 16-64 (default: 32)
+## Contributing
+Issues and pull requests are welcome. Please include clear context and reproduction steps where relevant.
 - `hidden_dim`: 64-256 (default: 64)
 - `batch_size`: 16-64 (default: 32)
 
